@@ -1,0 +1,525 @@
+
+
+<!DOCTYPE html>
+
+<html lang="de">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#f8f5ef">
+
+<title>Faith & Glow</title>
+
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+
+  margin: 0;
+
+  font-family: Georgia, serif;
+
+  color: #51483f;
+
+  background: #f8f5ef;
+
+}
+
+header {
+
+  padding: 38px 24px 24px;
+
+  text-align: center;
+
+  background:
+
+    linear-gradient(#f8f5efaa, #f8f5efdd),
+
+    url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1000");
+
+  background-size: cover;
+
+  background-position: center;
+
+}
+
+h1 {
+
+  font-size: 34px;
+
+  font-weight: normal;
+
+  margin: 12px 0 8px;
+
+  letter-spacing: 1px;
+
+}
+
+.subtitle {
+
+  font-size: 13px;
+
+  letter-spacing: 1px;
+
+  color: #817568;
+
+}
+
+main { padding: 20px; }
+
+.welcome {
+
+  font-size: 23px;
+
+  margin: 10px 0;
+
+}
+
+.intro {
+
+  font-family: Arial, sans-serif;
+
+  font-size: 13px;
+
+  color: #8b8074;
+
+  line-height: 1.6;
+
+}
+
+.section-title {
+
+  font-size: 20px;
+
+  margin: 30px 0 15px;
+
+}
+
+.grid {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 12px;
+
+}
+
+.tile {
+
+  background: #eee8df;
+
+  border: 1px solid #e6ded3;
+
+  border-radius: 12px;
+
+  padding: 23px 15px;
+
+  min-height: 100px;
+
+  text-align: left;
+
+  color: #51483f;
+
+  font-family: Georgia, serif;
+
+  font-size: 18px;
+
+  cursor: pointer;
+
+}
+
+.tile small {
+
+  display: block;
+
+  font-family: Arial, sans-serif;
+
+  font-size: 11px;
+
+  color: #897e72;
+
+  margin-top: 9px;
+
+}
+
+.page { display: none; }
+
+.page.active { display: block; }
+
+.back {
+
+  border: none;
+
+  background: transparent;
+
+  color: #8a7868;
+
+  font-size: 14px;
+
+  padding: 8px 0;
+
+  cursor: pointer;
+
+}
+
+.page h2 {
+
+  font-size: 28px;
+
+  font-weight: normal;
+
+  margin: 15px 0 8px;
+
+}
+
+.category {
+
+  background: #eee8df;
+
+  border-radius: 10px;
+
+  padding: 17px;
+
+  margin: 10px 0;
+
+  font-size: 16px;
+
+}
+
+input, button, select {
+
+  font: inherit;
+
+}
+
+.task-input {
+
+  width: 100%;
+
+  padding: 13px;
+
+  border: 1px solid #ded5c9;
+
+  border-radius: 9px;
+
+  background: #fffdf9;
+
+  margin: 15px 0 10px;
+
+}
+
+.add {
+
+  background: #a99a87;
+
+  color: white;
+
+  border: none;
+
+  border-radius: 9px;
+
+  padding: 12px 20px;
+
+  cursor: pointer;
+
+}
+
+.task {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  background: #eee8df;
+
+  padding: 14px;
+
+  border-radius: 9px;
+
+  margin: 9px 0;
+
+  font-family: Arial, sans-serif;
+
+  font-size: 14px;
+
+}
+
+.task input { accent-color: #9c8b78; }
+
+.task.done span {
+
+  text-decoration: line-through;
+
+  color: #a59a8e;
+
+}
+
+footer {
+
+  text-align: center;
+
+  padding: 25px;
+
+  color: #9a8d7e;
+
+  font-size: 11px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="subtitle">GROW IN FAITH. GLOW WITH PURPOSE.</div>
+
+  <h1>Faith & Glow</h1>
+
+  <div class="subtitle">A little space for your everyday life</div>
+
+</header>
+
+<main>
+
+<section id="home" class="page active">
+
+  <div class="welcome">Welcome to your space 🤍</div>
+
+  <p class="intro">
+
+    A place to grow in faith, find inspiration
+
+    and enjoy the little things.
+
+  </p>
+
+  <div class="section-title">Explore</div>
+
+  <div class="grid">
+
+    <button class="tile" onclick="showPage('faith')">
+
+      Faith
+
+      <small>Grow closer to God</small>
+
+    </button>
+
+    <button class="tile" onclick="showPage('workouts')">
+
+      Workouts
+
+      <small>Move & feel good</small>
+
+    </button>
+
+    <button class="tile" onclick="showPage('recipes')">
+
+      Recipes
+
+      <small>Simple & lovely</small>
+
+    </button>
+
+    <button class="tile" onclick="showPage('todo')">
+
+      To-Do List
+
+      <small>Stay organized</small>
+
+    </button>
+
+  </div>
+
+</section>
+
+<section id="faith" class="page">
+
+  <button class="back" onclick="showPage('home')">← Zurück</button>
+
+  <h2>Faith</h2>
+
+  <p class="intro">Grow in faith, one day at a time.</p>
+
+  <div class="category">Verse of the Day</div>
+
+  <div class="category">Daily Devotional</div>
+
+  <div class="category">Prayers</div>
+
+  <div class="category">Bible Reading Plan</div>
+
+  <div class="category">Bible Journal</div>
+
+  <div class="category">Weekly Bible Topics</div>
+
+  <div class="category">Christian Inspiration</div>
+
+</section>
+
+<section id="workouts" class="page">
+
+  <button class="back" onclick="showPage('home')">← Zurück</button>
+
+  <h2>Move & Feel Good</h2>
+
+  <p class="intro">Find a movement that feels right today.</p>
+
+  <div class="category">Stretching & Mobility</div>
+
+  <div class="category">Full Body Workouts</div>
+
+  <div class="category">Walking</div>
+
+  <div class="category">Dance</div>
+
+  <div class="category">Relax & Recover</div>
+
+</section>
+
+<section id="recipes" class="page">
+
+  <button class="back" onclick="showPage('home')">← Zurück</button>
+
+  <h2>Recipes</h2>
+
+  <p class="intro">Simple recipes. Lovely moments.</p>
+
+  <div class="category">Breakfast</div>
+
+  <div class="category">Lunch</div>
+
+  <div class="category">Dinner</div>
+
+  <div class="category">Healthy Snacks</div>
+
+  <div class="category">Desserts</div>
+
+  <div class="category">Drinks</div>
+
+</section>
+
+<section id="todo" class="page">
+
+  <button class="back" onclick="showPage('home')">← Zurück</button>
+
+  <h2>My To-Do List</h2>
+
+  <p class="intro">Stay organized. Keep it simple.</p>
+
+  <input id="newTask" class="task-input"
+
+    placeholder="Neue Aufgabe eingeben ...">
+
+  <button class="add" onclick="addTask()">Aufgabe hinzufügen</button>
+
+  <div id="tasks"></div>
+
+</section>
+
+</main>
+
+<footer>Faith & Glow · Made with love</footer>
+
+<script>
+
+function showPage(id) {
+
+  document.querySelectorAll('.page').forEach(page => {
+
+    page.classList.remove('active');
+
+  });
+
+  document.getElementById(id).classList.add('active');
+
+  window.scrollTo(0, 0);
+
+}
+
+let tasks = JSON.parse(localStorage.getItem('faithGlowTasks') || '[]');
+
+function saveTasks() {
+
+  localStorage.setItem('faithGlowTasks', JSON.stringify(tasks));
+
+  renderTasks();
+
+}
+
+function addTask() {
+
+  const input = document.getElementById('newTask');
+
+  const value = input.value.trim();
+
+  if (!value) return;
+
+  tasks.push({ text: value, done: false });
+
+  input.value = '';
+
+  saveTasks();
+
+}
+
+function toggleTask(index) {
+
+  tasks[index].done = !tasks[index].done;
+
+  saveTasks();
+
+}
+
+function renderTasks() {
+
+  const container = document.getElementById('tasks');
+
+  container.innerHTML = '';
+
+  tasks.forEach((task, index) => {
+
+    const row = document.createElement('label');
+
+    row.className = 'task' + (task.done ? ' done' : '');
+
+    const checkbox = document.createElement('input');
+
+    checkbox.type = 'checkbox';
+
+    checkbox.checked = task.done;
+
+    checkbox.addEventListener('change', () => toggleTask(index));
+
+    const text = document.createElement('span');
+
+    text.textContent = task.text;
+
+    row.appendChild(checkbox);
+
+    row.appendChild(text);
+
+    container.appendChild(row);
+
+  });
+
+}
+
+renderTasks();
+
+</script>
+
+</body>
+
+</html>
