@@ -517,7 +517,51 @@ function renderTasks() {
 }
 
 renderTasks();
+const dailyVerses = [
+  {
+    text: "Der HERR ist mein Hirte; mir wird nichts mangeln.",
+    reference: "Psalm 23,1",
+    reflection: "Gott begleitet dich auf deinem Weg. Du darfst ihm vertrauen."
+  },
+  {
+    text: "Alle eure Sorge werfet auf ihn; denn er sorget für euch.",
+    reference: "1. Petrus 5,7",
+    reflection: "Du musst nicht alles allein tragen. Gott hört dir zu."
+  },
+  {
+    text: "Seid fröhlich in Hoffnung, geduldig in Trübsal, beharrlich im Gebet.",
+    reference: "Römer 12,12",
+    reflection: "Auch in schwierigen Zeiten darfst du hoffnungsvoll bleiben."
+  },
+  {
+    text: "Der HERR ist meine Stärke und mein Schild.",
+    reference: "Psalm 28,7",
+    reflection: "Du kannst bei Gott neue Kraft und Zuversicht finden."
+  },
+  {
+    text: "Bittet, so wird euch gegeben.",
+    reference: "Matthäus 7,7",
+    reflection: "Du darfst mit allem zu Gott kommen."
+  }
+];
 
+function showDailyVerse() {
+  const today = new Date();
+  const start = new Date(today.getFullYear(), 0, 0);
+  const day = Math.floor((today - start) / 86400000);
+  const verse = dailyVerses[day % dailyVerses.length];
+
+  document.getElementById("dailyVerse").textContent =
+    "„" + verse.text + "“";
+
+  document.getElementById("dailyReference").textContent =
+    verse.reference;
+
+  document.getElementById("dailyReflection").textContent =
+    verse.reflection;
+}
+
+showDailyVerse();
 </script>
 
 </body>
